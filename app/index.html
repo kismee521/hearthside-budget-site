@@ -1,15 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weeknight Kitchen</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<title>Hearthside — Carter Family Budget</title>
+<meta name="description" content="Hearthside is the Carter family's household budget: monthly budgets, every transaction, bills and savings goals in one calm place.">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><a href="#/">Weeknight Kitchen</a></header>
-<main id="app"></main>
-<footer>Six recipes for busy evenings.</footer>
+<header class="topbar">
+  <a class="brand" href="#/overview" aria-label="Hearthside home">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#2e7d5b"/><path d="M11 21.5 20 13l9 8.5" stroke="#fdfbf7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 20.5V28h11v-7.5" stroke="#fdfbf7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24" r="1.9" fill="#f2b04a"/></svg>
+    <span class="brand-text">Hearthside<small>Carter family budget</small></span>
+  </a>
+  <div class="topbar-right">
+    <label class="month-picker">Month
+      <select id="monthSelect" aria-label="Choose month">
+        <option value="2026-11">November 2026</option>
+        <option value="2026-10">October 2026</option>
+      </select>
+    </label>
+    <a class="btn btn-primary" href="#/transactions">+ Add transaction</a>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidenav" aria-label="Sections">
+    <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Overview</a>
+    <a href="#/budget" data-nav="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="9" cy="5" r="2.1" fill="currentColor"/><circle cx="15" cy="12" r="2.1" fill="currentColor"/><circle cx="7" cy="19" r="2.1" fill="currentColor"/></svg>Budget</a>
+    <a href="#/transactions" data-nav="transactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2.3 2L11.4 19 9 21l-3-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Transactions</a>
+    <a href="#/plan" data-nav="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Bills &amp; Goals</a>
+    <div class="side-note">
+      <strong>House rule</strong>
+      <p>Every dollar gets a job on the 1st. We review together on Sundays, coffee in hand.</p>
+    </div>
+  </nav>
+
+  <main id="viewRoot" class="view-root">
+    <section id="view-overview" class="view" aria-label="Overview"></section>
+    <section id="view-budget" class="view" aria-label="Budget"></section>
+    <section id="view-transactions" class="view" aria-label="Transactions"></section>
+    <section id="view-plan" class="view" aria-label="Bills and goals"></section>
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Hearthside keeps the Carter household on one page: money in, money out, and what it is all for. Figures update the moment you add a transaction or adjust a budget.</p>
+</footer>
+
+<script type="module" src="/main.js"></script>
 </body>
 </html>
