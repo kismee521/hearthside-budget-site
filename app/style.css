@@ -468,8 +468,8 @@ td.pos, .pos { color: var(--green-deep); font-weight: 650; }
   .page-head h1 { font-size: 26px; }
   .card { padding: 17px; }
   .donut-wrap { flex-wrap: wrap; }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
-  .hero-stats > div:nth-child(3) { grid-column: 1 / -1; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .hero-stats div:last-child { grid-column: span 2; }
   .hero-stats .hs-value { font-size: 17px; }
   table { font-size: 13.5px; }
   th, td { padding: 8px 6px; }
