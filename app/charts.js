@@ -1,36 +1,32 @@
-// Tiny hand-rolled charts, drawn as SVG and HTML so the site needs no library and
-// its first load stays small. Both functions return markup strings.
+const money0 = (value) => '$' + Math.round(value).toLocaleString('en-US');
 
-const money0 = (v) => '$' + Math.round(v).toLocaleString('en-US');
-
-// A donut of spending by category. Segments are stroke arcs on one circle.
-export function donut(segments, size = 190) {
-  const total = segments.reduce((s, x) => s + x.value, 0) || 1;
-  const r = 74, c = 2 * Math.PI * r, gap = 2.5;
+export function donut(segments) {
+  const total = segments.reduce((sum, segment) => sum + segment.value, 0) || 1;
+  const radius = 68;
+  const circumference = 2 * Math.PI * radius;
+  const gap = segments.length > 1 ? 2.5 : 0;
   let offset = 0;
-  const arcs = segments.map((seg) => {
-    const frac = seg.value / total;
-    const len = Math.max(0, frac * c - gap);
-    const el = `<circle cx="95" cy="95" r="${r}" fill="none" stroke="${seg.color}" stroke-width="26"
-      stroke-dasharray="${len.toFixed(1)} ${(c - len).toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}"
-      transform="rotate(-90 95 95)"><title>${seg.name}: ${money0(seg.value)}</title></circle>`;
-    offset += frac * c;
-    return el;
+  const arcs = segments.map((segment) => {
+    const fraction = segment.value / total;
+    const length = Math.max(0, fraction * circumference - gap);
+    const arc = `<circle cx="90" cy="90" r="${radius}" fill="none" stroke="${segment.color}" stroke-width="19" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 90 90)"><title>${segment.name}: ${money0(segment.value)}</title></circle>`;
+    offset += fraction * circumference;
+    return arc;
   }).join('');
-  return `<svg width="${size}" height="${size}" viewBox="0 0 190 190" role="img" aria-label="Spending by category">
-    <circle cx="95" cy="95" r="${r}" fill="none" stroke="#eee5d3" stroke-width="26"/>${arcs}
-    <text x="95" y="90" text-anchor="middle" font-size="13" fill="#5c6a61">Total spent</text>
-    <text x="95" y="114" text-anchor="middle" font-size="24" font-weight="700" fill="#25312a" font-family="Georgia, serif">${money0(total)}</text>
+  return `<svg class="donut" viewBox="0 0 180 180" role="img" aria-label="Spending by category, ${money0(total)} total">
+    <circle cx="90" cy="90" r="${radius}" fill="none" stroke="#eff1e9" stroke-width="19"/>${arcs}
+    <text x="90" y="82" text-anchor="middle" font-size="9" fill="#849084" font-family="system-ui, sans-serif">Total spent</text>
+    <text x="90" y="103" text-anchor="middle" font-size="23" font-weight="650" letter-spacing="-.8" fill="#233b34" font-family="system-ui, sans-serif">${money0(total)}</text>
+    <text x="90" y="119" text-anchor="middle" font-size="8" fill="#98a194" font-family="system-ui, sans-serif">this month</text>
   </svg>`;
 }
 
-// Vertical bars for weekly spending; the last week is highlighted as the current one.
 export function weekBars(weeks) {
-  const max = Math.max(...weeks.map((w) => w.value), 1);
-  return `<div class="weekbars">${weeks.map((w, i) => `
+  const max = Math.max(...weeks.map((week) => week.value), 1);
+  return `<div class="weekbars" role="img" aria-label="Weekly spending bar chart">${weeks.map((week, index) => `
     <div class="weekbar">
-      <span class="wv money">${money0(w.value)}</span>
-      <div class="col${i === weeks.length - 1 ? ' now' : ''}" style="height:${Math.max(3, (w.value / max) * 100)}%"></div>
-      <span class="wl">${w.label}</span>
+      <span class="wv money">${money0(week.value)}</span>
+      <div class="bar-track"><div class="col${index === weeks.length - 1 ? ' now' : ''}" style="height:${Math.max(3, (week.value / max) * 100)}%"><span class="sr-only">${week.label}: ${money0(week.value)}</span></div></div>
+      <span class="wl">${week.label}</span>
     </div>`).join('')}</div>`;
 }
